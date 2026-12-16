@@ -39,9 +39,16 @@ def check_password():
 
 def registration():
     data = read_json()
-
     input_username = check_user()
+    
+    if input_username in data:
+        print("Пользователь с таким именем уже существует")
+        return
+    
     input_password = check_password()
+    data[input_username] = input_password
+    write_json(data)
+    print("Регистрация прошла успешно")
 
 
 
@@ -51,10 +58,12 @@ def login():
 
     data = read_json()
 
-    if not input_username in data:
-        return "Пользователь не найден"
+    if input_username not in data:
+        print("Такого пользователя не существует")
+    elif data[input_username] != input_password:
+        print("Неверный пароль")
     else:
-        if data
+        print("Вы успешно вошли в систему")
 
 
 
